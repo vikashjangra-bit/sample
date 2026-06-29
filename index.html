@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>✨ Happy Birthday Dholi · 29 June</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+
+        <!-- ====== BACKGROUND MUSIC (Multiple Songs) ====== -->
+        <!-- Page 0: Happy Birthday Song -->
+        <audio id="bgMusicHome" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" type="audio/mpeg">
+        </audio>
+        <!-- Page 1: Chill Vibes -->
+        <audio id="bgMusicMemories" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+        </audio>
+        <!-- Page 2: Energetic Party -->
+        <audio id="bgMusicFun" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+        </audio>
+        <!-- Page 3: Emotional/Heartfelt -->
+        <audio id="bgMusicRakhi" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- ====== SOUND EFFECTS ====== -->
+        <audio id="popSound">
+            <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="blowSound">
+            <source src="https://www.soundjay.com/misc/sounds/wind-02.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="surpriseSound">
+            <source src="https://www.soundjay.com/misc/sounds/trumpet-fanfare-01.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="confettiSound">
+            <source src="https://www.soundjay.com/misc/sounds/party-horn-01.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="heartSound">
+            <source src="https://www.soundjay.com/misc/sounds/heartbeat-01.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- ====== TOP BAR ====== -->
+        <div class="top-bar">
+            <div class="brand">
+                <i class="fas fa-crown" style="color: #fbbf24;"></i>
+                <span>DHOLI · SIS</span>
+            </div>
+            <div class="date-badge">
+                <i class="fas fa-calendar-alt"></i>
+                29 JUNE
+            </div>
+            <button class="music-toggle" id="musicToggle">
+                <i class="fas fa-music"></i>
+            </button>
+        </div>
+
+        <!-- ====== MAIN CONTAINER ====== -->
+        <div class="phone-frame" id="app">
+
+            <!-- ====== NAVIGATION TABS ====== -->
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-page="0">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </button>
+                <button class="tab-btn" data-page="1">
+                    <i class="fas fa-heart"></i>
+                    <span>Memories</span>
+                </button>
+                <button class="tab-btn" data-page="2">
+                    <i class="fas fa-gift"></i>
+                    <span>Surprise</span>
+                </button>
+                <button class="tab-btn" data-page="3">
+                    <i class="fas fa-rakhi"></i>
+                    <span>Rakhi</span>
+                </button>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- PAGE 0: HOME -->
+            <!-- ============================================ -->
+            <div id="pageHome" class="page active">
+                <div class="hero-section">
+                    <div class="glow-ring"></div>
+                    <div class="hero-content">
+                        <div class="badge-gold">
+                            <i class="fas fa-star"></i> HAPPY BIRTHDAY DHOLI
+                        </div>
+                        <h1 class="hero-title">
+                            <span class="highlight">29</span>
+                            <span class="dot-sep">·</span>
+                            <span class="highlight">06</span>
+                        </h1>
+                        <p class="hero-sub">to my dearest sister, my bestie</p>
+                        <div class="nickname-badge">
+                            <i class="fas fa-smile-wink"></i> Dholi · Madam
+                        </div>
+                        <div class="heart-float">
+                            <i class="fas fa-heart"></i>
+                            <i class="fas fa-heart"></i>
+                            <i class="fas fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== CANDLE SECTION ====== -->
+                <div class="candle-section" id="candleSection">
+                    <div class="candle-container">
+                        <div class="cake-emoji">🎂</div>
+                        <div class="candle" id="candle">
+                            <div class="flame" id="flame">
+                                <div class="flame-inner"></div>
+                            </div>
+                            <div class="candle-stick"></div>
+                        </div>
+                        <div class="candle-message" id="candleMessage">
+                            <span class="candle-hint">👆 Tap to light the candle</span>
+                            <span class="candle-hint blow-hint hidden">💨 Blow on the flame!</span>
+                            <span class="candle-hint wish-hint hidden">✨ Make a wish, Dholi!</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary btn-block" id="blowCandleBtn">
+                        <i class="fas fa-wind"></i> Blow the Candle
+                    </button>
+                    <div id="wishReveal" class="wish-reveal hidden">
+                        <div class="wish-reveal-content">
+                            <i class="fas fa-heart" style="color: #f43f5e; font-size: 2rem;"></i>
+                            <h3>🎉 Your Wish Has Been Granted!</h3>
+                            <p>Happy Birthday, Dholi! May all your dreams come true! ✨</p>
+                            <div class="wish-emoji">🌟💫🎂</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo Placeholder -->
+                <div class="photo-placeholder" id="photoPlaceholder">
+                    <div class="photo-frame">
+                        <i class="fas fa-user-circle"></i>
+                        <span>📸 Add Your Photo</span>
+                        <p class="photo-hint">Click to upload</p>
+                        <input type="file" id="photoUpload" accept="image/*" style="display:none;">
+                    </div>
+                    <div class="photo-label">✨ Dholi's Glow ✨</div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="action-card" id="btnHug">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <span>Send Hug</span>
+                    </button>
+                    <button class="action-card" id="btnCake">
+                        <i class="fas fa-birthday-cake"></i>
+                        <span>Birthday</span>
+                    </button>
+                    <button class="action-card" id="btnRakhi">
+                        <i class="fas fa-rakhi"></i>
+                        <span>Rakhi</span>
+                    </button>
+                </div>
+
+                <!-- Distance Message -->
+                <div class="distance-card">
+                    <i class="fas fa-map-pin"></i>
+                    <span>Though miles apart, you're always in my heart ❤️</span>
+                </div>
+
+                <!-- Timer -->
+                <div class="timer-section">
+                    <div class="timer-label">
+                        <i class="fas fa-clock"></i> Countdown to Midnight Surprise
+                    </div>
+                    <div class="timer-display" id="countdownDisplay">
+                        <span class="time-unit">
+                            <span class="num" id="hours">00</span>
+                            <span class="label">H</span>
+                        </span>
+                        <span class="time-sep">:</span>
+                        <span class="time-unit">
+                            <span class="num" id="minutes">00</span>
+                            <span class="label">M</span>
+                        </span>
+                        <span class="time-sep">:</span>
+                        <span class="time-unit">
+                            <span class="num" id="seconds">00</span>
+                            <span class="label">S</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- PAGE 1: MEMORIES -->
+            <!-- ============================================ -->
+            <div id="pageMemories" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-heart" style="color: #f43f5e;"></i> Dholi's Memories</h2>
+                    <p class="subtitle">Our beautiful moments together ❤️</p>
+                </div>
+
+                <div class="carousel-wrapper">
+                    <div class="carousel-track" id="memoriesCarousel">
+                        <div class="memory-card">
+                            <div class="card-icon"><i class="fas fa-camera-retro"></i></div>
+                            <h4>First Trip</h4>
+                            <p>Adventures together 🌊</p>
+                            <span class="year">2021</span>
+                        </div>
+                        <div class="memory-card">
+                            <div class="card-icon"><i class="fas fa-music"></i></div>
+                            <h4>Playlist Battle</h4>
+                            <p>Dholi always wins 🎧</p>
+                            <span class="year">2022</span>
+                        </div>
+                        <div class="memory-card">
+                            <div class="card-icon"><i class="fas fa-pizza-slice"></i></div>
+                            <h4>Pizza & Cry</h4>
+                            <p>Emotional Dholi 🍕</p>
+                            <span class="year">2023</span>
+                        </div>
+                        <div class="memory-card">
+                            <div class="card-icon"><i class="fas fa-rakhi"></i></div>
+                            <h4>Rakhi Special</h4>
+                            <p>Dholi's rakhi vibes</p>
+                            <span class="year">2024</span>
+                        </div>
+                        <div class="memory-card">
+                            <div class="card-icon"><i class="fas fa-tree"></i></div>
+                            <h4>Nature Walk</h4>
+                            <p>Dholi loves nature 🌲</p>
+                            <span class="year">2023</span>
+                        </div>
+                        <div class="memory-card">
+                            <div class="card-icon"><i class="fas fa-birthday-cake"></i></div>
+                            <h4>Dholi's Day</h4>
+                            <p>Celebrating you 🎂</p>
+                            <span class="year">Every Year</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="memory-actions">
+                    <button class="btn-secondary" id="memorySurpriseBtn">
+                        <i class="fas fa-star"></i> Unlock Dholi Memory
+                    </button>
+                    <button class="btn-outline" id="shuffleMemoriesBtn">
+                        <i class="fas fa-shuffle"></i> Shuffle
+                    </button>
+                </div>
+
+                <div id="memorySurpriseArea" class="memory-reveal"></div>
+
+                <div class="memory-tags">
+                    <span class="tag">❤️ Dholi</span>
+                    <span class="tag">💛 Madam</span>
+                    <span class="tag">💚 Rakhi</span>
+                    <span class="tag">💙 Forever</span>
+                    <span class="tag">💜 Bestie</span>
+                </div>
+
+                <div class="love-note">
+                    <i class="fas fa-heart" style="color: #f43f5e;"></i>
+                    <p>Even though we're far apart, you're always in my thoughts. Miss you, Dholi! 💛</p>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- PAGE 2: SURPRISE -->
+            <!-- ============================================ -->
+            <div id="pageFun" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-gift" style="color: #fbbf24;"></i> Dholi's Surprise Zone</h2>
+                    <p class="subtitle">For my dearest sister, Madam Dholi ✨</p>
+                </div>
+
+                <!-- Surprise Reveal -->
+                <div class="surprise-card">
+                    <div class="card-header">
+                        <i class="fas fa-gift"></i>
+                        <h3>Open Your Surprise</h3>
+                    </div>
+                    <button class="btn-glow btn-block" id="surpriseRevealBtn">
+                        <i class="fas fa-gift"></i> 🎁 Open Surprise
+                    </button>
+                    <div id="surpriseRevealArea" class="surprise-reveal-area"></div>
+                </div>
+
+                <!-- Wish Generator -->
+                <div class="surprise-card">
+                    <div class="card-header">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        <h3>Wish for Dholi</h3>
+                    </div>
+                    <button class="btn-secondary btn-block" id="wishButton">
+                        <i class="fas fa-sparkles"></i> ✨ Make a Wish ✨
+                    </button>
+                    <div id="wishDisplay" class="wish-display">
+                        <span class="placeholder">Tap to make a wish for Dholi...</span>
+                    </div>
+                </div>
+
+                <!-- Dice Roll -->
+                <div class="surprise-card">
+                    <div class="card-header">
+                        <i class="fas fa-dice"></i>
+                        <h3>Dholi's Luck Roll</h3>
+                    </div>
+                    <div class="dice-container">
+                        <div class="dice-display" id="diceResult">🎲</div>
+                        <button class="btn-outline" id="rollDiceBtn">
+                            <i class="fas fa-rotate-right"></i> Roll
+                        </button>
+                        <button class="btn-outline" id="rollDiceAnimBtn">
+                            <i class="fas fa-rotate"></i> Fancy
+                        </button>
+                    </div>
+                    <div id="diceMessage" class="dice-message"></div>
+                </div>
+
+                <!-- Fortune Teller -->
+                <div class="surprise-card">
+                    <div class="card-header">
+                        <i class="fas fa-moon"></i>
+                        <h3>Fortune for Dholi</h3>
+                    </div>
+                    <button class="btn-secondary btn-block" id="fortuneBtn">
+                        <i class="fas fa-eye"></i> Reveal Fortune
+                    </button>
+                    <div id="fortuneDisplay" class="fortune-display"></div>
+                </div>
+
+                <!-- Confetti Burst -->
+                <button class="btn-confetti btn-block" id="confettiBurstBtn">
+                    <i class="fas fa-balloons"></i> 🎉 Party for Dholi 🎉
+                </button>
+
+                <!-- Rakhi Special -->
+                <div class="rakhi-special">
+                    <i class="fas fa-rakhi"></i>
+                    <span>Even though we're far, this rakhi brings us closer ❤️</span>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- PAGE 3: RAKHI -->
+            <!-- ============================================ -->
+            <div id="pageRakhi" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-rakhi" style="color: #fbbf24;"></i> Rakhi Special</h2>
+                    <p class="subtitle">Distance can't break this bond ❤️</p>
+                </div>
+
+                <div class="rakhi-hero">
+                    <i class="fas fa-rakhi" style="font-size: 4rem; color: #fbbf24;"></i>
+                    <h3>Happy Rakhi, Dholi!</h3>
+                    <p>Though miles apart, you're always in my heart.</p>
+                </div>
+
+                <div class="rakhi-messages">
+                    <div class="message-card">
+                        <i class="fas fa-heart" style="color: #f43f5e;"></i>
+                        <p>From the moment you were born, you've been my best friend.</p>
+                        <span>— Your Brother</span>
+                    </div>
+                    <div class="message-card">
+                        <i class="fas fa-rakhi" style="color: #fbbf24;"></i>
+                        <p>This rakhi symbolizes our bond that knows no distance.</p>
+                        <span>❤️ Dholi & Bro ❤️</span>
+                    </div>
+                    <div class="message-card">
+                        <i class="fas fa-star" style="color: #fbbf24;"></i>
+                        <p>Madam, you're the best sister anyone could ask for!</p>
+                        <span>✨ Always ✨</span>
+                    </div>
+                </div>
+
+                <div class="virtual-rakhi">
+                    <h4><i class="fas fa-rakhi"></i> Virtual Rakhi</h4>
+                    <p>Click below to send a virtual rakhi to Dholi</p>
+                    <button class="btn-glow btn-block" id="sendRakhiBtn">
+                        <i class="fas fa-rakhi"></i> Send Rakhi to Dholi
+                    </button>
+                    <div id="rakhiResponse" class="rakhi-response"></div>
+                </div>
+
+                <div class="distance-counter">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="distanceDisplay">Miles apart, but always together in heart</span>
+                </div>
+
+                <div class="final-note">
+                    <p>💛 Happy Birthday & Happy Rakhi, Dholi! 💛</p>
+                    <p style="font-size: 0.7rem; color: var(--text-muted);">Love you, Madam ❤️</p>
+                </div>
+            </div>
+
+            <!-- ====== BOTTOM INDICATOR ====== -->
+            <div class="bottom-indicator">
+                <div class="indicator-dots">
+                    <span class="dot active" data-page="0"></span>
+                    <span class="dot" data-page="1"></span>
+                    <span class="dot" data-page="2"></span>
+                    <span class="dot" data-page="3"></span>
+                </div>
+                <div class="swipe-hint">
+                    <i class="fas fa-chevron-left"></i>
+                    <span>swipe</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== FLOATING ELEMENTS ====== -->
+        <div class="floating-hearts" id="floatingHearts"></div>
+        <div class="floating-stars" id="floatingStars"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
